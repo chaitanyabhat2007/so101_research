@@ -1,0 +1,6 @@
+name: mujoco_env
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+prefix: /home/chaitanya-n-bhat/miniconda3/envs/mujoco_env
