@@ -4,9 +4,11 @@ An SO-101 arm picks up a 2 cm cube and places it on a target, using a finite sta
 
 > v1 is an AI-generated baseline. I'm now working through it step by step.
 
-## Demo
 
-VIDEO_HERE
+
+https://github.com/user-attachments/assets/35c926fa-7ea7-4d29-a1e8-9e701f79295b
+
+
 
 ## How it works
 
