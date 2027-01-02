@@ -9,6 +9,7 @@ Teaching a simulated SO-101 arm to pick up a 2 cm cube and place it on a target,
 4. The policy is evaluated on new cube positions.
 
 **Scripted expert:**
+
 https://github.com/user-attachments/assets/35c926fa-7ea7-4d29-a1e8-9e701f79295b
 
 ## Status
