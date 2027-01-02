@@ -1,41 +1,44 @@
-# SO-101 Pick-and-Place in MuJoCo (v1)
+# PickSight-101
 
-An SO-101 arm picks up a 2 cm cube and places it on a target, using a finite state machine and damped least-squares inverse kinematics.
+Teaching a simulated SO-101 arm to pick up a 2 cm cube and place it on a target, from camera images, in MuJoCo.
 
-> v1 is an AI-generated baseline. I'm now working through it step by step.
+## Approach
+1. A scripted expert (state machine + inverse kinematics) performs the task.
+2. 100 successful demonstrations are recorded with front and wrist cameras.
+3. An ACT policy is trained on them with LeRobot.
+4. The policy is evaluated on new cube positions.
 
-
-
+**Scripted expert:**
 https://github.com/user-attachments/assets/35c926fa-7ea7-4d29-a1e8-9e701f79295b
 
+## Status
+- [x] Scripted expert: 50/50 on random cube positions
+- [x] 100 demonstrations recorded
+- [ ] ACT training (in progress)
+- [ ] Evaluation
 
-
-## How it works
-
-plan → open → move above cube → descend → close → lift → move to place → lower → release → retreat
-
-## Run
+## Setup
+Python 3.12, an NVIDIA GPU for training.
 
 ```bash
-pip install -r requirements.txt
-python scripts/pick_and_place.py               # fixed cube position, with viewer
-python scripts/pick_and_place.py --random      # random cube position
-python scripts/pick_and_place.py --trials 20   # evaluation without viewer
+pip install "lerobot[dataset,training]==0.7.1" "mujoco==4.2.0"
+```
+
+## Run
+Run from the repository root.
+
+```bash
+python picksight101/scripts/expert.py --trials 20
+python picksight101/scripts/record_demos.py --episodes 100
 ```
 
 ## Limitations
-
-- The cube's pose is read directly from the simulator (no camera).
+- Simulation only.
+- The target is fixed and cube positions cover a small area.
 - The jaw mesh collisions are replaced with flat finger pads.
-- The place position is fixed, and random cube positions cover a small area.
-- There are no obstacles.
 
-## Progress
-
-- [x] v1: scripted pick-and-place
-- [x] Learning steps 1–12: setup, model and ground-truth forward kinematics
-- [ ] Remaining steps: own FK and IK, control, grasping, evaluation
-- [ ] Later versions: perception, motion planning, imitation learning, RL, language-conditioned policies
+## Note on AI use
+The scripted baseline, camera setup and recorder were written with AI assistance.
 
 ## Credits
 
